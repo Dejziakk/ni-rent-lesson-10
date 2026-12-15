@@ -43,7 +43,8 @@ Highlights
 - Ready for automatic API documentation with ``pdoc``.
 
 Authors
-------
-Łukasz Kułacz - initial implementation, testing, documentation
+-------
+- Łukasz Kułacz - initial implementation, testing, documentation
+- Krzysztof Dorczyński - documentation improvements
 
 """
