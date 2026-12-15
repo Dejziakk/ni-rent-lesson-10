@@ -22,6 +22,14 @@ class Manager:
     """
     Manager class responsible for loading data and providing methods
     to manage apartments, tenants, transfers, bills, and apartment events.
+
+    Example:
+    --------
+        >>> from src.models import Parameters
+        >>> from src.manager import Manager
+        >>> manager = Manager(Parameters())
+        >>> manager.get_annual_balance(year=2025)
+        6490.0
     """
 
     def __init__(self, parameters: Parameters):
@@ -88,6 +96,12 @@ class Manager:
         Raises:
         -------
             ValueError: If ``apartment_key`` does not exist in ``apartments``.
+
+        Example:
+        --------
+            >>> manager = Manager(Parameters())
+            >>> manager.load_additional_data()
+            >>> manager.generate_apartment_events_report("apart-polanka", only_unsolved=True)
         """
         if apartment_key not in self.apartments:
             raise ValueError("Apartment key does not exist")
@@ -120,6 +134,12 @@ class Manager:
         Returns:
         --------
             Apartment | None: Matching Apartment instance, or None if not found.
+
+        Example:
+        --------
+            >>> manager = Manager(Parameters())
+            >>> apartment = manager.get_apartment("apart-polanka")
+            >>> apartment.name
         """
         return self.apartments.get(apartment_key, None)
 
@@ -142,6 +162,12 @@ class Manager:
         Raises:
         -------
             ValueError: If ``month`` is provided and outside the range 1-12.
+
+        Example:
+        --------
+            >>> manager = Manager(Parameters())
+            >>> manager.get_apartment_costs("apart-polanka", year=2025, month=1)
+            910.0
         """
         if month is not None and (month < 1 or month > 12):
             raise ValueError("Month must be between 1 and 12")
@@ -176,6 +202,13 @@ class Manager:
         Raises:
         -------
             ValueError: If ``month`` is outside the range 1-12.
+
+        Example:
+        --------
+            >>> manager = Manager(Parameters())
+            >>> settlement = manager.get_settlement("apart-polanka", year=2025, month=1)
+            >>> settlement.total_due_pln
+            910.0
         """
         if month < 1 or month > 12:
             raise ValueError("Month must be between 1 and 12")
@@ -257,6 +290,12 @@ class Manager:
         Raises:
         -------
             ValueError: If ``month`` is outside the range 1-12.
+
+        Example:
+        --------
+            >>> manager = Manager(Parameters())
+            >>> manager.get_debtors("apart-polanka", year=2025, month=1)
+            []
         """
         if month < 1 or month > 12:
             raise ValueError("Month must be between 1 and 12")
@@ -294,6 +333,12 @@ class Manager:
         Returns:
         --------
             float: Tax amount in PLN rounded to the nearest whole number.
+
+        Example:
+        --------
+            >>> manager = Manager(Parameters())
+            >>> manager.calculate_tax(year=2025, month=1, tax_rate=0.085)
+            638.0
         """
         total_income = sum(
             transfer.amount_pln
@@ -333,6 +378,12 @@ class Manager:
         Returns:
         --------
             float: The annual balance in PLN (total income minus total bills).
+
+        Example:
+        --------
+            >>> manager = Manager(Parameters())
+            >>> manager.get_annual_balance(year=2025)
+            6490.0
         """
         total_income = sum(
             transfer.amount_pln
@@ -399,6 +450,12 @@ class Manager:
         Returns:
         --------
             bool: True if the tenant appears in ``tenants_blacklist``, False otherwise.
+
+        Example:
+        --------
+            >>> manager = Manager(Parameters())
+            >>> manager.check_tenant_blacklist("Jan Nowak")
+            True
         """
         return any(
             entry for entry in self.tenants_blacklist if entry.tenant == tenant_name
